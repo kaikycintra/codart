@@ -1,15 +1,38 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  /* Base Colors - Light Theme */
+  --color-background: hsl(0 0% 100%); /* White */
+  --color-foreground: hsl(222.2 84% 4.9%); /* Near Black */
+
+  /* Accent / Primary Color: #00BBFF */
+  --color-primary: hsl(196 100% 50%);
+  --color-primary-foreground: hsl(0 0% 100%); 
+
+  /* Muted/Subtle elements */
+  --color-muted: hsl(210 40% 96.1%);
+  --color-muted-foreground: hsl(215.4 16.3% 46.9%);
+
+  /* Borders */
+  --color-border: hsl(214.3 31.8% 91.4%);
+  
+  /* Interactive states */
+  --color-accent: hsl(196 100% 50%);
+  --color-accent-foreground: hsl(0 0% 100%);
+  --color-ring: hsl(196 100% 50%);
+
+  /* Radius for standardizing rounded corners */
+  --radius: 0.5rem;
 }
 
-html,
-body {
-  @apply bg-white dark:bg-gray-950;
-
-  @media (prefers-color-scheme: dark) {
-    color-scheme: dark;
+/* Apply base default styles using standard CSS */
+@layer base {
+  *, ::before, ::after {
+    border-color: var(--color-border);
+  }
+  
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
   }
 }

@@ -27,6 +27,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
+        <link rel="icon" href="/favicon-196x196.svg" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
