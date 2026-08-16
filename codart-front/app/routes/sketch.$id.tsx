@@ -1,41 +1,38 @@
 import { data, useLoaderData } from "react-router";
 import { SiteHeader } from '../components/site-header'
 import { SketchDetail } from '../components/sketch-detail'
-import { getSketch, sketches, toMeta } from '../../lib/sketches'
+import type { Sketch, SketchMeta } from '../../lib/sketches'
 
-// 1. Equivalant to `generateStaticParams` (Used for Static Site Generation)
-// In React Router v7, this expects an array of full URL paths.
-export function prerender() {
-  return sketches.map((s) => `/sketch/${s.id}`)
-}
-
-// 2. Data fetching moves here. Equivalent to the top half of your Next.js component.
-export async function loader({ params }: { params: { id: string } }) {
-  // Params are synchronous in React Router, no need to await them
-  const sketch = getSketch(params.id)
+export async function clientLoader({ params }: { params: { id: string } }) {
+  const sketchRes = await fetch(`/api/sketches/${params.id}`);
   
-  // Equivalent to Next.js `notFound()`
-  if (!sketch) {
-    throw data("Not Found", { status: 404 })
+  if (!sketchRes.ok) {
+    if (sketchRes.status === 404) {
+      throw data("Not Found", { status: 404 });
+    }
+    throw new Error("Failed to fetch sketch");
+  }
+  
+  const sketch: Sketch = await sketchRes.json();
+
+  const allRes = await fetch(`/api/sketches`);
+  let related: SketchMeta[] = [];
+  
+  if (allRes.ok) {
+    const allSketches: SketchMeta[] = await allRes.json();
+    
+    const categoryMatches = allSketches.filter(
+      (s) => s.id !== sketch.id && s.category === sketch.category
+    );
+    const filler = allSketches.filter((s) => s.id !== sketch.id);
+    
+    related = (categoryMatches.length ? categoryMatches : filler).slice(0, 3);
   }
 
-  const related = sketches
-    .filter((s) => s.id !== sketch.id && s.category === sketch.category)
-    .slice(0, 3)
-  const filler = sketches.filter((s) => s.id !== sketch.id).slice(0, 3)
-  const finalRelated = (related.length ? related : filler).slice(0, 3).map(toMeta)
-
-  // Return the data so the component and meta functions can use it
-  return { 
-    sketch: toMeta(sketch), 
-    related: finalRelated 
-  }
+  return { sketch, related };
 }
 
-// 3. Equivalent to `generateMetadata`
-// It receives the exact output of your `loader` function in the `data` prop
-export function meta({ data }: { data: { sketch: any, related: any } | undefined }) {
-  // If the loader threw a 404, `data` will be undefined
+export function meta({ data }: { data: { sketch: Sketch, related: SketchMeta[] } | undefined }) {
   if (!data) {
     return [{ title: 'Sketch not found — Sketchbook' }]
   }
@@ -46,13 +43,11 @@ export function meta({ data }: { data: { sketch: any, related: any } | undefined
   ]
 }
 
-// 4. The actual UI Component
-// Notice it is NO LONGER async. It gets its data via the `useLoaderData` hook.
 export default function SketchPage() {
-  const { sketch, related } = useLoaderData<typeof loader>()
+  const { sketch, related } = useLoaderData<typeof clientLoader>();
 
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen bg-background flex flex-col">
       <SiteHeader />
       <SketchDetail sketch={sketch} related={related} />
     </main>
