@@ -9,8 +9,10 @@
     "typecheck": "react-router typegen && tsc"
   },
   "dependencies": {
+    "@codemirror/lang-javascript": "^6.2.5",
     "@react-router/node": "^8",
     "@react-router/serve": "^8",
+    "@uiw/react-codemirror": "^4.25.11",
     "isbot": "^5.1.36",
     "lucide-react": "^1.31.0",
     "p5": "^2.3.2",
