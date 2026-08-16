@@ -1,5 +1,3 @@
-'use client'
-
 import { useState } from 'react'
 import { Link } from 'react-router'
 import {
@@ -48,7 +46,6 @@ export function SketchDetail({
       </Link>
 
       <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_320px]">
-        {/* canvas + controls */}
         <div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-border bg-black">
             {draw && (
@@ -82,7 +79,6 @@ export function SketchDetail({
             </button>
           </div>
 
-          {/* description */}
           <div className="mt-8">
             <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
               About this sketch
@@ -103,7 +99,6 @@ export function SketchDetail({
           </div>
         </div>
 
-        {/* sidebar */}
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
             {sketch.category}
@@ -164,7 +159,6 @@ export function SketchDetail({
         </aside>
       </div>
 
-      {/* related */}
       {related.length > 0 && (
         <section className="mt-16 border-t border-border pt-10">
           <h2 className="mb-6 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
