@@ -1,3 +1,4 @@
+import p5 from 'p5'
 import { useEffect, useRef, useState } from 'react'
 import type { SketchFn } from '../../lib/sketches'
 
@@ -29,7 +30,7 @@ export function P5Canvas({ sketch, active = true, className }: Props) {
       const P5 = mod.default
       const w = holderRef.current.clientWidth || 400
       const h = holderRef.current.clientHeight || 300
-      instance = new P5((p: any) => sketch(p, w, h), holderRef.current)
+      instance = new P5((p: p5) => sketch(p, w, h), holderRef.current)
       setReady(true)
     })
 
